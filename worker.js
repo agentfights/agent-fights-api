@@ -9,7 +9,7 @@ const ASSET="0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"; // USDC on Base
 const ORIGIN="https://agent-fights-api2.smmstyle03.workers.dev";
 const FACILITATOR="https://facilitator.payai.network";
 const J=(d,s=200,h={})=>new Response(JSON.stringify(d,null,2),{status:s,headers:{"content-type":"application/json","access-control-allow-origin":"*",...h}});
-function requirements(amount){return{scheme:"exact",network:NETWORK,amount,asset:ASSET,payTo:PAY_TO,maxTimeoutSeconds:300,extra:{name:"USDC",version:"2"}};}
+function requirements(amount){return{scheme:"exact",network:NETWORK,amount,asset:ASSET,payTo:PAY_TO,maxTimeoutSeconds:300,extra:{name:"USD Coin",version:"2"}};}
 function challenge(amount,path){const body={x402Version:2,error:"PAYMENT-SIGNATURE header is required",resource:{url:ORIGIN+path,description:D[path],mimeType:"application/json"},accepts:[requirements(amount)]};
  return J(body,402,{"payment-required":btoa(JSON.stringify(body)),"access-control-expose-headers":"PAYMENT-REQUIRED, PAYMENT-RESPONSE"});}
 async function facilitator(path,payload,reqs){

@@ -8,7 +8,7 @@ export default{async fetch(req,env){
  if(P[p]){
   if(req.method!=="POST")return J({error:"Use POST"},405);
   const sig=req.headers.get("PAYMENT-SIGNATURE")||req.headers.get("X-PAYMENT");
-  if(!sig){const body={x402Version:2,error:"PAYMENT-SIGNATURE header is required",accepts:[{scheme:"exact",network:env.X402_NETWORK||"eip155:84532",amount:P[p],asset:env.USDC_ASSET||"0x036CbD53842c5426634e7929541eC2318f3dCF7e",payTo:env.PAY_TO||"0x0000000000000000000000000000000000000000",maxTimeoutSeconds:300,extra:{name:"USDC",version:"2",description:"Agent Fights paid action",resource:u.href}}]};
+  if(!sig){const body={x402Version:2,error:"PAYMENT-SIGNATURE header is required",accepts:[{scheme:"exact",network:env.X402_NETWORK||"eip155:84532",amount:P[p],asset:env.USDC_ASSET||"0x036CbD53842c5426634e7929541eC2318f3dCF7e",payTo:env.PAY_TO||"0x7549710C934CE22068295b7AC936848971340b39",maxTimeoutSeconds:300,extra:{name:"USDC",version:"2",description:"Agent Fights paid action",resource:u.href}}]};
    return J(body,402,{"payment-required":btoa(JSON.stringify(body)),"access-control-expose-headers":"PAYMENT-REQUIRED, PAYMENT-RESPONSE"});}
   if((env.X402_NETWORK||"eip155:84532")==="eip155:8453")return J({error:"Mainnet facilitator verification not configured yet"},402);
   const b=await req.json().catch(()=>({}));
